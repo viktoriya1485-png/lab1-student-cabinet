@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛР1 - Кабінет студента</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Кабінет студента — Варіант 10</h1>
+    <p>Список дисциплін та нотаток</p>
+  </header>
+
+  <main class="layout">
+
+    <section>
+      <h2>Додати дисципліну</h2>
+
+      <form id="courseForm">
+
+        <div class="field">
+          <label for="titleInput">Назва дисципліни</label>
+          <input id="titleInput" type="text">
+          <p class="error-text" id="titleError"></p>
+        </div>
+
+        <div class="field">
+          <label for="teacherInput">Викладач</label>
+          <input id="teacherInput" type="text">
+          <p class="error-text" id="teacherError"></p>
+        </div>
+
+        <div class="field">
+          <label for="semesterInput">Семестр</label>
+          <input id="semesterInput" type="number" min="1" max="12">
+          <p class="error-text" id="semesterError"></p>
+        </div>
+
+        <div class="field">
+          <label for="statusSelect">Статус</label>
+
+          <select id="statusSelect">
+            <option value="">Оберіть статус</option>
+            <option value="Active">Активний</option>
+            <option value="Completed">Завершений</option>
+            <option value="Planned">Запланований</option>
+          </select>
+
+          <p class="error-text" id="statusError"></p>
+        </div>
+
+        <div class="field">
+          <label for="notesInput">Нотатки</label>
+          <textarea id="notesInput" rows="4"></textarea>
+          <p class="error-text" id="notesError"></p>
+        </div>
+
+        <div class="buttons">
+          <button type="submit">Додати</button>
+          <button type="button" id="resetBtn">Очистити</button>
+        </div>
+
+      </form>
+    </section>
+
+    <section>
+
+      <div class="toolbar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Пошук дисципліни..."
+        >
+
+        <select id="sortSelect">
+          <option value="title">Сортувати за назвою</option>
+          <option value="semester">Сортувати за семестром</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Дисципліна</th>
+            <th>Викладач</th>
+            <th>Семестр</th>
+            <th>Статус</th>
+            <th>Нотатки</th>
+            <th>Дії</th>
+          </tr>
+        </thead>
+
+        <tbody id="coursesTableBody">
+
+        </tbody>
+      </table>
+
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>
